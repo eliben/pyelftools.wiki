@@ -1,2 +1,2 @@
-* `User's guide <User's-guide>`_
-* `Hacking guide <Hacking-guide>`_
+* `User's guide <wiki/User's-guide>`_
+* `Hacking guide <wiki/Hacking-guide>`_
