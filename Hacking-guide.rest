@@ -4,7 +4,7 @@ Hacking guide
 Introduction
 ------------
 
-Although **pyelftools** is functional and very useful already, it still needs a lot of work. Some things are still missing (see the "Limitations" section in the `user guide <User's guide>`_, and there are surely some bugs left to smoke out.
+Although **pyelftools** is functional and very useful already, it still needs a lot of work. Some things are still missing (see the "Limitations" section in the `user guide <User's-guide>`_, and there are surely some bugs left to smoke out.
 
 One particular area where help may be needed is in handling of additional CPU architectures. Although ELF and DWARF aren't terribly architecture-specific, some of their features can be customized according to so-called "platform-specific ABIs". For example, recognizing special flags that are only used in certain architectures, being able to perform relocations, and so on. **pyelftools** was mainly developed with Intel's x86/x64 architectures in mind, but I'd really like it to work better for ARM ojects as well.
 
