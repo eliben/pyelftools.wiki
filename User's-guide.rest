@@ -86,57 +86,54 @@ ELF sections
 
 The main informational unit of an ELF file is a "section". The ``ELFFile`` entry point class has several methods for conveniently accessing the sections in an ELF file (for example, count the sections, get the Nth sections, iterate over all sections, etc.)
 
-The object returned to represent a section will always implement at least the interface defined by the {{{Section}}} class ({{{elftools/elf/sections.py}}}). This class represents a generic ELF section, allowing dictionary-like access to its header, and getting its data as a buffer.
+The object returned to represent a section will always implement at least the interface defined by the ``Section`` class (``elftools/elf/sections.py``). This class represents a generic ELF section, allowing dictionary-like access to its header, and getting its data as a buffer.
 
-Some sections in ELF are special and their semantics is at least partially defined by the standard and various platform ABIs. **pyelftools** knows about these sections, and has special classes for representing them. For example, when reading a symbol table section from the stream, {{{ELFFile}}} will return a {{{SymbolTableSection}}} class (also in {{{elftools/elf/sections.py}}}). This class provides additional methods for interacting with the symbol table. There are other special sections **pyelftools** is familiar with, for example {{{StringTableSection}}} (in the same file) and {{{RelocationSection}}} (in {{{elftools/elf/relocation.py}}}).
+Some sections in ELF are special and their semantics is at least partially defined by the standard and various platform ABIs. **pyelftools** knows about these sections, and has special classes for representing them. For example, when reading a symbol table section from the stream, ``ELFFile`` will return a ``SymbolTableSection`` class (also in ``elftools/elf/sections.py``). This class provides additional methods for interacting with the symbol table. There are other special sections **pyelftools** is familiar with, for example ``StringTableSection`` (in the same file) and ``RelocationSection`` (in ``elftools/elf/relocation.py``).
 
-=== ELF segments ===
+ELF segments
+""""""""""""
 
-Similarly to sections, an ELF segment has a class in **pyelftools** to represent it. This is {{{Segment}}} (in file {{{elftools/elf/segments.py}}}). To get to the object's segments, use the relevant methods in {{{ELFFile}}} to count and enumerate them. There are also some special segment classes that have more information about well-known segments. Take a look at {{{elftools/elf/segments.py}}} for more details.
+Similarly to sections, an ELF segment has a class in **pyelftools** to represent it. This is ``Segment`` (in file ``elftools/elf/segments.py``). To get to the object's segments, use the relevant methods in ``ELFFile`` to count and enumerate them. There are also some special segment classes that have more information about well-known segments. Take a look at ``elftools/elf/segments.py`` for more details.
 
-=== Structs and headers ===
+Structs and headers
+"""""""""""""""""""
 
-Most objects in ELF and DWARF have "headers", and such objects usually provide dictionary-like access to attributes in these headers. The names of fields in the headers try to match the ELF and DWARF standards whenever possible. In any case, it is easy to examine the whole header by printing the {{{header}}} attribute (when it exists, it's mentioned as a publicly accessible attribute in the documentation string of the relevant class).
+Most objects in ELF and DWARF have "headers", and such objects usually provide dictionary-like access to attributes in these headers. The names of fields in the headers try to match the ELF and DWARF standards whenever possible. In any case, it is easy to examine the whole header by printing the ``header`` attribute (when it exists, it's mentioned as a publicly accessible attribute in the documentation string of the relevant class).
 
-In addition, it's possible to see how these headers are parsed in the parts of **pyelftools** which define "structs". For ELF this is in {{{elfftools/elf/structs.py}}}, and for DWARF this is in  {{{elfftools/dwarf/structs.py}}}. A word of warning: these are parts of the low-level API, use them at your own peril.
+In addition, it's possible to see how these headers are parsed in the parts of **pyelftools** which define "structs". For ELF this is in ``elfftools/elf/structs.py``, and for DWARF this is in ``elfftools/dwarf/structs.py``. A word of warning: these are parts of the low-level API, use them at your own peril.
 
-=== DWARF information ===
+DWARF information
+"""""""""""""""""
 
-The main entry point for DWARF information in **pyelftools** is the class {{{DWARFInfo}}} in {{{elftools/dwarf/dwarfinfo.py}}}. Care was taken to make {{{DWARFInfo}}} independent of {{{ELFFile}}}, to allow its usage independently of any specific container (for example, to parse DWARF data directly emitted into memory or dumped to a file).
+The main entry point for DWARF information in **pyelftools** is the class ``DWARFInfo`` in ``elftools/dwarf/dwarfinfo.py``. Care was taken to make ``DWARFInfo`` independent of ``ELFFile``, to allow its usage independently of any specific container (for example, to parse DWARF data directly emitted into memory or dumped to a file).
 
-That said, the easiest way to get a {{{DWARFInfo}}} object is just to ask {{{ELFFile}}} for it. The latter has a method named {{{has_dwarf_info}}} which checks whether the ELF object has debugging information in it at all. If the answer is positive, use the {{{get_dwarf_info}}} method to get a {{{DWARFInfo}}} object representing this DWARF information. {{{ELFFile}}} does all the required book-keeping (including even relocation of DWARF sections), and the resulting {{{DWARFInfo}}} is ready for usage.
+That said, the easiest way to get a ``DWARFInfo`` object is just to ask ``ELFFile`` for it. The latter has a method named ``has_dwarf_info`` which checks whether the ELF object has debugging information in it at all. If the answer is positive, use the ``get_dwarf_info`` method to get a ``DWARFInfo`` object representing this DWARF information. ``ELFFile`` does all the required book-keeping (including even relocation of DWARF sections), and the resulting ``DWARFInfo`` is ready for usage.
 
 Contrary to ELF with its structured set of sections and segments, DWARF information is quite ad hoc for the special needs it serves. Each DWARF section contains different information that has to be decoded and interpreted in a special manner. **pyelftools** attempts to provide a convenient Pythonic API for this information whenever possible. There's no way around it - to even understand the API one must have some grasp of the DWARF standard.
 
-Here's a brief description of the classes currently exposed to handle this. While it's conceivable to use these classes independently of {{{DWARFInfo}}}, this isn't recommended, and it's best to just use the relevant methods of {{{DWARFInfo}}} to create these objects:
-
-* {{{CompileUnit}}} (in {{{elftools/dwarf/compileunit.py}}}) - represents a single DWARF "compilation unit" (CU), which among other things serves as a container for DIEs (debugging information entries). These are read from the {{{.debug_info}}} section. DIEs are represented by the class {{{DIE}}} (in {{{elftools/dwarf/die.py}}}). To get the CUs in the DWARF section, use {{{DWARFInfo.iter_CUs}}}.
-* {{{AbbrevTable}}} (in {{{elftools/dwarf/abbrevtable.py}}}) - DWARF abbreviation table ({{{.debug_abbrev}}} section). Usually not needed directly, since the CUs and DIEs use the information contained within it to decode data. However, if you want direct access for some reason, just ask {{{DWARFInfo}}} for it with the {{{get_abbrev_table}}} method.
-* {{{CallFrameInfo}}} (in {{{elftools/dwarf/callframe.py}}}) - decoded DWARF call frame information (CFI), read from the {{{.debug_frame}}} section. The relevant methods in {{{DWARFInfo}}} for accessing CFI are {{{has_CFI}}} and {{{CFI_entries}}}.
-* {{{LineProgram}}} (in {{{elftools/dwarf/lineprogram.py}}}) - decoded DWARF line program, read from the {{{.debug_line}}} section. The relevant method in {{{DWARFInfo}}} for accessing line programs is {{{line_program_for_CU}}}.
-
-Some additional files in the {{{elftools/dwarf}}} directory implement helper classes and functions which probably shouldn't be accessed directly. But if you're interested, the code is there.
-
-== Limitations ==
+Limitations
+-----------
 
 **pyelftools** is a work in progress, and some things still aren't implemented. Following is the current list of known limitations.
 
-=== ELF ===
+ELF
+"""
 
 * Extended numbering of segment and section headers.
-* The current focus of the library is on Intel's x86 and x64 architectures. While most of the information in ELF and DWARF is not affected by the CPU architecture, some things like decoding processor-specific flags are not implemented, since they're not used in x86 and x64.
+* The current focus of the library is on Intel's x86 and x64 architectures, with some ARM support added recently.
 * Special handling of TBSS sections .
 
-=== DWARF ===
+DWARF
+"""""
 
 Some DWARF sections are not read and decoded yet:
 
-* {{{.debug_aranges}}}
-* {{{.debug_macinfo}}}
-* {{{.debug_pubnames}}}
-* {{{.debug_pubtypes}}}
+* ``.debug_aranges``
+* ``.debug_macinfo``
+* ``.debug_pubnames``
+* ``.debug_pubtypes``
 
-While it would certainly be nice to support all DWARF sections from the start, don't be deterred by this limitation - the //really// important parts of DWARF debug info are the ones already supported. Most of the missing sections don't contain additional debugging information, but are accelerated lookup tables for parts of it.
+While it would certainly be nice to support all DWARF sections from the start, don't be deterred by this limitation - the *really* important parts of DWARF debug info are the ones already supported. Most of the missing sections don't contain additional debugging information, but are accelerated lookup tables for parts of it.
 
 
 
