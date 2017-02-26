@@ -11,7 +11,7 @@ Contributing
 
 Contributing to **pyelftools** is really easy, since it's a completely open-source project, with the code being in the public domain and easily available on Github. The git repository can be cloned at any time with the latest code which hasn't made it into a release version yet. My methodology is to keep trunk ``master`` branch) stable, so it's quite usable (sometimes even more so than the released version, since it may contain bug fixes).
 
-You can either use Github pull requests or just send me patches for direct contributions. Please always add tests.
+Please open Github pull requests for contributions. Make sure to add tests, unless the code you're affecting is already covered by existing tests.
 
 Opening issues in the tracker is also appreciated for reporting problems you ran into but can't or don't want to solve on your own.
 
@@ -20,7 +20,7 @@ Finally, creating clones of other binutils tools (such as ``nm``) with **pyelfto
 Tests
 -----
 
-Tests must be run from the root development directory of of **pyelftools**. All tests use a utility function to set up ``sys.path`` such that the required modules are found. This is expected to work with and without the user having the current directory in ``PYTHONPATH`` (some users do this, some don't). The utility prepends the current directory to ``sys.path`` so that it takes priority over an installed version of **pyelftools**.
+Tests must be run from the root development directory of of **pyelftools**.
 
 readelf comparison tests
 """"""""""""""""""""""""
