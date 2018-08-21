@@ -42,13 +42,13 @@ Running the examples is very easy. After installing **pyelftools** you can run t
 
 .. sourcecode:: text
 
-  > python <path_to_pyelftools>/examples/<example_name> <elf_filename>
+  > python <path_to_pyelftools>/examples/<example_name> --test <elf_filename>
 
 Even without installing **pyelftools**, you can run the examples from the root of the unzipped source distribution. So, for example, if you've unzipped it into ``$MYDIR``:
 
 .. sourcecode:: text
 
-  $MYDIR> python examples/examine_dwarf_info.py examples/sample_exe64.elf
+  $MYDIR> python examples/examine_dwarf_info.py --test examples/sample_exe64.elf
 
 Will run the ``examine_dwarf_info.py`` file on the sample ELF executable shipped with **pyelftools**.
 
