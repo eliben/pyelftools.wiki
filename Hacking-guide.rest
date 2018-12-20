@@ -20,7 +20,7 @@ Finally, creating clones of other binutils tools (such as ``nm``) with **pyelfto
 Tests
 -----
 
-Tests must be run from the root development directory of of **pyelftools**.
+Tests must be run from the root development directory of **pyelftools**.
 
 readelf comparison tests
 """"""""""""""""""""""""
