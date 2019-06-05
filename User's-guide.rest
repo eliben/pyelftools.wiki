@@ -57,9 +57,11 @@ Scripts and tools
 
 A variety of useful scripts and tools can be built on-top of the ``elftools`` library. For the time being, the only such script packaged with **pyelftools** is ``scripts/readelf.py``, which is a (fairly faithful) clone of the ``readelf`` program from GNU binutils. ``readelf.py`` serves at least these purposes:
 
-# A showcase for the abilities of ``elftools``. Its existence and ability to clone a lot of the functionality of GNU readelf is a powerful proof of concept for the library, showing that it indeed provides comprehensive ELF and DWARF parsing and decoding services.
-# A helpful example of usage for the library. You can examine its output and then look at the source code to see how it uses ``elftools`` to produce such output.
-# It's being used in the testing of ``elftools``.
+#. A showcase for the abilities of ``elftools``. Its existence and ability to clone a lot of the functionality of GNU readelf is a powerful proof of concept for the library, showing that it indeed provides comprehensive ELF and DWARF parsing and decoding services.
+
+#. A helpful example of usage for the library. You can examine its output and then look at the source code to see how it uses ``elftools`` to produce such output.
+
+#. It's being used in the testing of ``elftools``.
 
 Detailed usage
 --------------
