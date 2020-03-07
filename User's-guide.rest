@@ -130,7 +130,6 @@ DWARF
 
 Some DWARF sections are not read and decoded yet:
 
-* ``.debug_aranges``
 * ``.debug_macinfo``
 
 While it would certainly be nice to support all DWARF sections from the start, don't be deterred by this limitation - the *really* important parts of DWARF debug info are the ones already supported. Most of the missing sections don't contain additional debugging information, but are accelerated lookup tables for parts of it.
