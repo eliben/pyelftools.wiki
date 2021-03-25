@@ -102,7 +102,7 @@ Structs and headers
 
 Most objects in ELF and DWARF have "headers", and such objects usually provide dictionary-like access to attributes in these headers. The names of fields in the headers try to match the ELF and DWARF standards whenever possible. In any case, it is easy to examine the whole header by printing the ``header`` attribute (when it exists, it's mentioned as a publicly accessible attribute in the documentation string of the relevant class).
 
-In addition, it's possible to see how these headers are parsed in the parts of **pyelftools** which define "structs". For ELF this is in ``elfftools/elf/structs.py``, and for DWARF this is in ``elfftools/dwarf/structs.py``. A word of warning: these are parts of the low-level API, use them at your own peril.
+In addition, it's possible to see how these headers are parsed in the parts of **pyelftools** which define "structs". For ELF this is in ``elftools/elf/structs.py``, and for DWARF this is in ``elftools/dwarf/structs.py``. A word of warning: these are parts of the low-level API, use them at your own peril.
 
 DWARF information
 """""""""""""""""
