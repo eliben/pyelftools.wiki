@@ -111,7 +111,7 @@ The main entry point for DWARF information in **pyelftools** is the class ``DWAR
 
 That said, the easiest way to get a ``DWARFInfo`` object is just to ask ``ELFFile`` for it. The latter has a method named ``has_dwarf_info`` which checks whether the ELF object has debugging information in it at all. If the answer is positive, use the ``get_dwarf_info`` method to get a ``DWARFInfo`` object representing this DWARF information. ``ELFFile`` does all the required book-keeping (including even relocation of DWARF sections), and the resulting ``DWARFInfo`` is ready for usage.
 
-Contrary to ELF with its structured set of sections and segments, DWARF information is quite ad hoc for the special needs it serves. Each DWARF section contains different information that has to be decoded and interpreted in a special manner. **pyelftools** attempts to provide a convenient Pythonic API for this information whenever possible. There's no way around it - to even understand the API one must have some grasp of the DWARF standard.
+Contrary to ELF with its structured set of sections and segments, DWARF information is quite ad hoc for the special needs it serves. Each DWARF section contains different information that has to be decoded and interpreted in a special manner. **pyelftools** attempts to provide a convenient Pythonic API for this information whenever possible. There's no way around it - to even understand the API one must have some grasp of the `DWARF standard <https://dwarfstd.org/>`__.
 
 Limitations
 -----------
