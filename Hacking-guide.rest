@@ -62,7 +62,6 @@ If you think that **pyelftools** runs too slowly for some particular file, pleas
 Coding conventions
 ------------------
 
-**pyelftools** is written in Python, following the `PEP 8 <http://www.python.org/dev/peps/pep-0008/>`_ style guide. The code has to be written in such a way that it's runnable in both Python 2.7 and Python 3.2+.
-
+**pyelftools** is written in Python, following the `PEP 8 <http://www.python.org/dev/peps/pep-0008/>`_ style guide.
 
 
